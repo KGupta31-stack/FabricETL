@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_pipepline_email_alert"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7aa718d1-8234-bcb0-4584-0831b504bf4b"
+  }
+}

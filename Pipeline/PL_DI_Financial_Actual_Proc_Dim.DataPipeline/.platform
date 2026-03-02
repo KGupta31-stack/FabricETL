@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_DI_Financial_Actual_Proc_Dim"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8c6e416e-4be4-9118-477c-b68bf230053b"
+  }
+}

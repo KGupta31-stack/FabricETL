@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "CreateViewsofDimensionsForBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bdbee24c-8ff2-b51c-4782-53df02ab435b"
+  }
+}

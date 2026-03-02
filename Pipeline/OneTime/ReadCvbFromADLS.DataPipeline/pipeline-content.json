@@ -1,0 +1,3669 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "company",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_company"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_dim_company",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "3fe57604_8efe_4fdd_8d55_e5e18a85e352",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_company"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "co_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "co_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "co_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "co_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "company_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_company_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "Cost centre",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_costcentre"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_dim_costcentre",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "f0fb291a_f8a9_4603_b174_85e5487881b8",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_costcentre"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "cost_centre",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "cost_centre",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "cost_centre_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "cost_centre_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "vertical_bu",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "vertical_bu",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "vertical_du",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "vertical_du",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "cost_grp",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "cost_grp",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "cost_grp_desc",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "cost_grp_desc",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "5"
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "cost_centre_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_cost_centre_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "WBS",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_wbs"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_dim_wbs",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "3afc492d_591d_4b8a_b0d7_7cc4b66d370c",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_wbs"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "wbs",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "wbs",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "wbs_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "wbs_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "wbs_projtype_ps",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "wbs_projtype_ps",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "parent_wbs",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "parent_wbs",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "parent_wbs_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "parent_wbs_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "5"
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "25"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "25"
+                }
+              },
+              {
+                "source": {
+                  "name": "wbs_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_wbs_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "practice",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_practice"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_dim_practice",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "30e39665_c3ac_4f19_bb6e_2d3e7c7b95ca",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_practice"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "practice_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "practice_code",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "practice",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "practice",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "practice_desc",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "practice_desc",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "group_practice",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "group_practice",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "group_practice_desc",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "group_practice_desc",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "hbu",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "hbu",
+                  "physicalType": "varchar",
+                  "length": "50"
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "5"
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "25"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "25"
+                }
+              },
+              {
+                "source": {
+                  "name": "practice_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_practice_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "vertical",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_vertical"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_dim_vertical",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "520dc75d_a532_4bde_987a_7047eac5140e",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_vertical"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "vertical_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "vertical_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "vertical_desc",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "vertical_desc",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "5"
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "25"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "25"
+                }
+              },
+              {
+                "source": {
+                  "name": "vertical_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_vertical_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "Employee",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_employee"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_dim_employee",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "7ee7e019_305b_4582_9d5e_f955ff869e4f",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_Employee"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "empno",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "empno",
+                  "physicalType": "varchar",
+                  "length": "10"
+                }
+              },
+              {
+                "source": {
+                  "name": "baseempno",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "baseempno",
+                  "physicalType": "varchar",
+                  "length": "10"
+                }
+              },
+              {
+                "source": {
+                  "name": "time",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "time",
+                  "physicalType": "varchar",
+                  "length": "10"
+                }
+              },
+              {
+                "source": {
+                  "name": "dis",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "15"
+                },
+                "sink": {
+                  "name": "dis",
+                  "physicalType": "varchar",
+                  "length": "15"
+                }
+              },
+              {
+                "source": {
+                  "name": "empgrp",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "100"
+                },
+                "sink": {
+                  "name": "empgrp",
+                  "physicalType": "varchar",
+                  "length": "100"
+                }
+              },
+              {
+                "source": {
+                  "name": "trainee_category",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "trainee_category",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "prev_empno",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "prev_empno",
+                  "physicalType": "varchar",
+                  "length": "10"
+                }
+              },
+              {
+                "source": {
+                  "name": "empname",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "empname",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "empband",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "empband",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "emp_practice_cd",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "emp_practice_cd",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "emp_practice",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "emp_practice",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "emp_group_practice",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "100"
+                },
+                "sink": {
+                  "name": "emp_group_practice",
+                  "physicalType": "varchar",
+                  "length": "100"
+                }
+              },
+              {
+                "source": {
+                  "name": "location",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "location",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "doj",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "doj",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "leavingdate",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "leavingdate",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "doj_prevempno",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "doj_prevempno",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "employee_type",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "employee_type",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "employee_subgroup",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "employee_subgroup",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "company_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "company_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "company_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "company_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "role_band",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "role_band",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "supervisor_empcode",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "supervisor_empcode",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "supervisor_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "supervisor_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "ntl_experience",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 2,
+                  "precision": 28
+                },
+                "sink": {
+                  "name": "ntl_experience",
+                  "physicalType": "decimal",
+                  "scale": 2,
+                  "precision": 28
+                }
+              },
+              {
+                "source": {
+                  "name": "previous_experience",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 2,
+                  "precision": 28
+                },
+                "sink": {
+                  "name": "previous_experience",
+                  "physicalType": "decimal",
+                  "scale": 2,
+                  "precision": 28
+                }
+              },
+              {
+                "source": {
+                  "name": "total_experience",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 2,
+                  "precision": 28
+                },
+                "sink": {
+                  "name": "total_experience",
+                  "physicalType": "decimal",
+                  "scale": 2,
+                  "precision": 28
+                }
+              },
+              {
+                "source": {
+                  "name": "prev_employee_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "prev_employee_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "prev_doj",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "prev_doj",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "ipms_wbs_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "ipms_wbs_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "ipms_wbs_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "ipms_wbs_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "wbs_type",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "wbs_type",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "ipms_allocation_from_date",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "ipms_allocation_from_date",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "ipms_allocation_to_date",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "ipms_allocation_to_date",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "cost_centre",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "cost_centre",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "vbu",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "vbu",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "vdu",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "vdu",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "bu_cost_group",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "bu_cost_group",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "customer_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "customer_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "customer_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "customer_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "account_customer_group",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "account_customer_group",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "effective_from",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "effective_from",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "effective_to",
+                  "type": "Date",
+                  "physicalType": "date"
+                },
+                "sink": {
+                  "name": "effective_to",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "effective_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "effective_flag",
+                  "physicalType": "varchar",
+                  "length": "10"
+                }
+              },
+              {
+                "source": {
+                  "name": "emp_grp_pr_desc",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "emp_grp_pr_desc",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "emphorizontal",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "emphorizontal",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "10"
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "25"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "25"
+                }
+              },
+              {
+                "source": {
+                  "name": "hash_key",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "hash_key",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "employee_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_employee_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "customer",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_customer"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_dim_customer",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "6a442688_c7c3_4f32_8c0e_9018d22dea65",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_customer"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "customer",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "customer",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "cust_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "cust_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "customer_group",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "customer_group",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "customer_group_found",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "customer_group_found",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "customer_group_cat",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "customer_group_cat",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "25"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "25"
+                }
+              },
+              {
+                "source": {
+                  "name": "customer_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_customer_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "Period",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_period"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "98d59ce5_3ac8_4e9a_a4ff_4c9650477d54",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_period"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "period_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "period_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "month",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "15"
+                },
+                "sink": {
+                  "name": "month",
+                  "physicalType": "varchar",
+                  "length": "15"
+                }
+              },
+              {
+                "source": {
+                  "name": "quarter",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "quarter",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "year",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "year",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "src_time",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "src_time",
+                  "physicalType": "varchar",
+                  "length": "20"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "fact billing",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_fact_billing"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.MISAzureSql"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_fact_billing",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "bcffa837_63c2_491e_8f02_fb75e63b6d03",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "667a92d7-248e-4137-8b87-c02fc57588dc"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_fact_billing"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "employee_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "employee_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "customer_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "customer_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "practice_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "practice_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "cost_centre_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "cost_centre_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "wbs_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "wbs_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "company_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "company_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "vertical_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "vertical_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "period_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "period_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "empno",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "empno",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ba_1_unit",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "ba_1_unit",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ba_1_fixed_contract",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "ba_1_fixed_contract",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ba_2_unit",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "ba_2_unit",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ba_2_fixed_contract",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "ba_2_fixed_contract",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ba_3_unit",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "ba_3_unit",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ba_3_fixed_contract",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "ba_3_fixed_contract",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "forced_billed",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "forced_billed",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ctoc_curr",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "ctoc_curr",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "billing_status",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "billing_status",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "contractual_shadow",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "contractual_shadow",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "fte_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "fte_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "fte_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "fte_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "leave_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "leave_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "leave_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "leave_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "leave_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "leave_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billable_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billable_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billable_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billable_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billable_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billable_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billed_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billed_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billed_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billed_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billed_overtime_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billed_overtime_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billed_overtime_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billed_overtime_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billed_ot_hr",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billed_ot_hr",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "total_billed_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "total_billed_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "total_billed_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "total_billed_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "total_billed_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "total_billed_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ubr_b_adv_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ubr_b_adv_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ubr_b_adv_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ubr_b_adv_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ubr_ba_overtime_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ubr_ba_overtime_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ubr_ba_overtime_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ubr_ba_overtime_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ub_ba_ot_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ub_ba_ot_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "total_ubr_b_adv_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "total_ubr_b_adv_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "total_ubr_b_adv_days",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "total_ubr_b_adv_days",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "total_ubr_b_adv_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "total_ubr_b_adv_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "hr_ws_workdays",
+                  "type": "Int16",
+                  "physicalType": "smallint"
+                },
+                "sink": {
+                  "name": "hr_ws_workdays",
+                  "physicalType": "smallint"
+                }
+              },
+              {
+                "source": {
+                  "name": "workdays_ex_sa_su",
+                  "type": "Int16",
+                  "physicalType": "smallint"
+                },
+                "sink": {
+                  "name": "workdays_ex_sa_su",
+                  "physicalType": "smallint"
+                }
+              },
+              {
+                "source": {
+                  "name": "actual_workdays",
+                  "type": "Int16",
+                  "physicalType": "smallint"
+                },
+                "sink": {
+                  "name": "actual_workdays",
+                  "physicalType": "smallint"
+                }
+              },
+              {
+                "source": {
+                  "name": "nonengeffortdays_pcm",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "nonengeffortdays_pcm",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "wrkaheadeffrtdys_pcm",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "wrkaheadeffrtdys_pcm",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billingamt_ctoc_curr",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billingamt_ctoc_curr",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ub_billamt_ctoc_curr",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ub_billamt_ctoc_curr",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billingamt_usd",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billingamt_usd",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ub_billingamt_usd",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ub_billingamt_usd",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "gm_percentage",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "gm_percentage",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "unbilled_rev_gm_percentage",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "unbilled_rev_gm_percentage",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "billed_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "billed_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "ubr_ba_hrs",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ubr_ba_hrs",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "tot_b_u_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "tot_b_u_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "forcedbld",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "forcedbld",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "ctoc_curr_u_b_amt",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "ctoc_curr_u_b_amt",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "u_ctoccur_u_b_amt",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "u_ctoccur_u_b_amt",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "dis",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "dis",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "org_total_ubr_b_adv_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "org_total_ubr_b_adv_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "adj_billed_fte",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "adj_billed_fte",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                }
+              },
+              {
+                "source": {
+                  "name": "source_name",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "source_name",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime2",
+                  "precision": 7
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "update_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime2",
+                  "precision": 7
+                },
+                "sink": {
+                  "name": "update_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "delete_flag",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "delete_flag",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "tot_bill_ub_amt_usd ",
+                  "type": "Double",
+                  "physicalType": "float"
+                },
+                "sink": {
+                  "name": "tot_bill_ub_amt_usd ",
+                  "physicalType": "float"
+                }
+              },
+              {
+                "source": {
+                  "name": "total_billed_ub_amt ",
+                  "type": "Double",
+                  "physicalType": "float"
+                },
+                "sink": {
+                  "name": "total_billed_ub_amt ",
+                  "physicalType": "float"
+                }
+              },
+              {
+                "source": {
+                  "name": "total_fte_billed_ub ",
+                  "type": "Double",
+                  "physicalType": "float"
+                },
+                "sink": {
+                  "name": "total_fte_billed_ub ",
+                  "physicalType": "float"
+                }
+              },
+              {
+                "source": {
+                  "name": "bill_adv_no_1 ",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "bill_adv_no_1 ",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "bill_adv_no_2 ",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "bill_adv_no_2 ",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "bill_adv_no_3 ",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "bill_adv_no_3 ",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "report_flag",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "MAX"
+                },
+                "sink": {
+                  "name": "report_flag",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              },
+              {
+                "source": {
+                  "name": "org_unit",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "256"
+                },
+                "sink": {
+                  "name": "org_unit",
+                  "physicalType": "varchar",
+                  "length": "256"
+                }
+              },
+              {
+                "source": {
+                  "name": "org_unit_name",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "256"
+                },
+                "sink": {
+                  "name": "org_unit_name",
+                  "physicalType": "varchar",
+                  "length": "256"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL1",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "DeliveryL1",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL2",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "DeliveryL2",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "Category",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "Category",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "Value",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "Value",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "QuarterBE",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "QuarterBE",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "billing_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "Legacy_billing_key",
+                  "physicalType": "int"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "Delivery hierarchy",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "SELECT *, GETDATE() AS LoadTimeStamp FROM VW_DeliveryHierarchy",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "SqlServerTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "VW_DeliveryHierarchy",
+                "database": "ntlniitess"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.iEngageSqlConnection"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_Delivery_Hierarchy",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "62b620cb_e4bb_474b_9a48_65d888df6063",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.WareHouseConnection"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_delivery_hierarchy"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "IBU",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "ibu",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "SubIBU",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "subibu",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "CustomerGroup",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "customergroup",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "IsInclude",
+                  "type": "String",
+                  "physicalType": "char",
+                  "length": "2"
+                },
+                "sink": {
+                  "name": "isinclude",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL1",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "DeliveryL1",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL2",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "DeliveryL2",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "LoadTimeStamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "loadtimestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "Currency",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlMISource",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "AzureSqlMITable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "target",
+                "table": "t_dim_currency"
+              },
+              "externalReferences": {
+                "connection": "e71d254e-02cc-4402-af5e-b589b0aed79b"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "TRUNCATE TABLE gold.t_Delivery_Hierarchy",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "e681d54f_7050_4fe2_87e8_951b175a58cf",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.WareHouseConnection"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_dim_currency"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "currency_key",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "currency_key",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "currency",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "currency",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "currency_code",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "250"
+                },
+                "sink": {
+                  "name": "currency_code",
+                  "physicalType": "varchar",
+                  "length": "250"
+                }
+              },
+              {
+                "source": {
+                  "name": "currency_unicode",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "currency_unicode",
+                  "physicalType": "int"
+                }
+              },
+              {
+                "source": {
+                  "name": "load_timestamp",
+                  "type": "DateTime",
+                  "physicalType": "datetime"
+                },
+                "sink": {
+                  "name": "load_timestamp",
+                  "physicalType": "datetime2",
+                  "precision": 6
+                }
+              },
+              {
+                "source": {
+                  "name": "modified_user_id",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "25"
+                },
+                "sink": {
+                  "name": "modified_user_id",
+                  "physicalType": "varchar",
+                  "length": "25"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      }
+    ],
+    "libraryVariables": {
+      "MISAzureSql": {
+        "type": "String",
+        "variableName": "MISAzureSql",
+        "libraryName": "Configuration Library"
+      },
+      "BronzeLakehouseID": {
+        "type": "String",
+        "variableName": "BronzeLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWareHouseID": {
+        "type": "String",
+        "variableName": "GoldWareHouseID",
+        "libraryName": "Configuration Library"
+      },
+      "WorkSpaceID": {
+        "type": "String",
+        "variableName": "WorkSpaceID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWarehouseConnectionString": {
+        "type": "String",
+        "variableName": "GoldWarehouseConnectionString",
+        "libraryName": "Configuration Library"
+      },
+      "WareHouseConnection": {
+        "type": "String",
+        "variableName": "WareHouseConnection",
+        "libraryName": "Configuration Library"
+      },
+      "iEngageSqlConnection": {
+        "type": "String",
+        "variableName": "iEngageSqlConnection",
+        "libraryName": "Configuration Library"
+      }
+    }
+  }
+}

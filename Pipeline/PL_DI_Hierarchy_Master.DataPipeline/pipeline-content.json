@@ -1,0 +1,182 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "PL_DI_Delivery_Hierarchy_SQL_Bronze",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "SqlServerTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "VW_DeliveryHierarchy",
+                "database": "ntlniitess"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.iEngageSqlConnection"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "preCopyScript": "truncate table gold.t_Delivery_Hierarchy",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "disableMetricsCollection": false,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "c40ef2d9_06db_4864_8d07_230bf3dacd18",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.WareHouseConnection"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "VW_DeliveryHierarchy"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "IBU",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "ibu",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "SubIBU",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "subibu",
+                  "physicalType": "varchar"
+                }
+              },
+              {
+                "source": {
+                  "name": "CustomerGroup",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "customergroup",
+                  "physicalType": "varchar"
+                }
+              },
+              {
+                "source": {
+                  "name": "IsInclude",
+                  "type": "String",
+                  "physicalType": "char",
+                  "length": "2"
+                },
+                "sink": {
+                  "name": "isinclude",
+                  "physicalType": "varchar"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL1",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "DeliveryL1",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL2",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "DeliveryL2",
+                  "physicalType": "varchar",
+                  "length": "200"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      }
+    ],
+    "libraryVariables": {
+      "GoldWareHouseID": {
+        "type": "String",
+        "variableName": "GoldWareHouseID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWarehouseConnectionString": {
+        "type": "String",
+        "variableName": "GoldWarehouseConnectionString",
+        "libraryName": "Configuration Library"
+      },
+      "WareHouseConnection": {
+        "type": "String",
+        "variableName": "WareHouseConnection",
+        "libraryName": "Configuration Library"
+      },
+      "WorkSpaceID": {
+        "type": "String",
+        "variableName": "WorkSpaceID",
+        "libraryName": "Configuration Library"
+      },
+      "iEngageSqlConnection": {
+        "type": "String",
+        "variableName": "iEngageSqlConnection",
+        "libraryName": "Configuration Library"
+      }
+    }
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "PL_DI_ARC_SQL_Bronze",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "queryTimeout": "02:00:00",
+            "isolationLevel": "ReadUncommitted",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "SqlServerTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "vw_ARC_Data",
+                "database": "ntlniitess"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.iEngageSQLConnection"
+              }
+            }
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "storeSettings": {
+              "type": "AzureBlobStorageWriteSettings"
+            },
+            "formatSettings": {
+              "type": "DelimitedTextWriteSettings",
+              "fileExtension": ".txt"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "144085a0_c85b_43d4_aceb_82ce85b163f8",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID",
+                    "artifactId": "@pipeline().libraryVariables.BronzeLakehouseID",
+                    "rootFolder": "Files"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.LakeHouseConnection"
+                  }
+                }
+              },
+              "type": "DelimitedText",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "fileName": {
+                    "value": "@{concat('di_arc_',formatDateTime(utcnow(), 'yyyy-MM-dd'))}.csv",
+                    "type": "Expression"
+                  },
+                  "folderPath": "ARC"
+                },
+                "columnDelimiter": ",",
+                "escapeChar": "\\",
+                "firstRowAsHeader": true,
+                "quoteChar": "\""
+              },
+              "schema": []
+            }
+          },
+          "enableStaging": false,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "DeliveryL1",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "DeliveryL1",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL2",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "DeliveryL2",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "ZMonth",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "ZMonth",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "Location",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "Location",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "Band",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "4"
+                },
+                "sink": {
+                  "name": "Band",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "DI",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "2"
+                },
+                "sink": {
+                  "name": "DI",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "RECTYPE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "RECTYPE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "EmpCount",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "EmpCount",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "AverageCTCInUSD",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 6,
+                  "precision": 38
+                },
+                "sink": {
+                  "name": "AverageCTCInUSD",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "EmpHorizontal",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "60"
+                },
+                "sink": {
+                  "name": "EmpHorizontal",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "SubIBU",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "60"
+                },
+                "sink": {
+                  "name": "SubIBU",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CustomerGroup",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "80"
+                },
+                "sink": {
+                  "name": "CustomerGroup",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "ProjectType",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "100"
+                },
+                "sink": {
+                  "name": "ProjectType",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "PL_DI_ARC_Bronze_To_Gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "PL_DI_ARC_SQL_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": {
+            "value": "d436ab74-a5bd-4b54-9cc7-82c07b344db0",
+            "type": "Expression"
+          },
+          "workspaceId": {
+            "value": "@pipeline().libraryVariables.WorkSpaceID",
+            "type": "Expression"
+          }
+        }
+      }
+    ],
+    "libraryVariables": {
+      "iEngageSQLConnection": {
+        "type": "String",
+        "variableName": "iEngageSqlConnection",
+        "libraryName": "Configuration Library"
+      },
+      "BronzeLakehouseID": {
+        "type": "String",
+        "variableName": "BronzeLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "WorkSpaceID": {
+        "type": "String",
+        "variableName": "WorkSpaceID",
+        "libraryName": "Configuration Library"
+      },
+      "LakeHouseConnection": {
+        "type": "String",
+        "variableName": "LakeHouseConnection",
+        "libraryName": "Configuration Library"
+      }
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "PL_DI_BE_Bronze _Silver",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "SqlServerTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "vw_MIS_BEData",
+                "database": "ntlniitess"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.iEnagageSqlConnection"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "111b3758_60d5_4dd5_83df_bb2a67dd501a",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+                    "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.WareHouseConnection"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "gold",
+                "table": "t_di_be"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "DeliveryL1",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "deliveryl1",
+                  "physicalType": "varchar",
+                  "length": "255"
+                }
+              },
+              {
+                "source": {
+                  "name": "DeliveryL2",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "deliveryl2",
+                  "physicalType": "varchar",
+                  "length": "255"
+                }
+              },
+              {
+                "source": {
+                  "name": "SubIBU",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "subibu",
+                  "physicalType": "varchar",
+                  "length": "255"
+                }
+              },
+              {
+                "source": {
+                  "name": "CustomerGroup",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "200"
+                },
+                "sink": {
+                  "name": "customergroup",
+                  "physicalType": "varchar",
+                  "length": "255"
+                }
+              },
+              {
+                "source": {
+                  "name": "Quarter",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "40"
+                },
+                "sink": {
+                  "name": "quarter",
+                  "physicalType": "varchar",
+                  "length": "255"
+                }
+              },
+              {
+                "source": {
+                  "name": "Category",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "24"
+                },
+                "sink": {
+                  "name": "category",
+                  "physicalType": "varchar",
+                  "length": "255"
+                }
+              },
+              {
+                "source": {
+                  "name": "Values",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "500"
+                },
+                "sink": {
+                  "name": "value",
+                  "physicalType": "varchar",
+                  "length": "255"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "PL_DI_BE_ Proc_Fact_Financial",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "PL_DI_BE_Bronze _Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_di_be_financial]"
+        },
+        "connectionSettings": {
+          "name": "f2212bb6_a026_4ad7_b5d3_1438a3b66622",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "PL_DI_BE_Proc_Fact_Billing",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "PL_DI_BE_ Proc_Fact_Financial",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_di_be_utilization]"
+        },
+        "connectionSettings": {
+          "name": "4d94edf5_0f5c_4352_bf55_a63ac73bcaa7",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      }
+    ],
+    "libraryVariables": {
+      "iEnagageSqlConnection": {
+        "type": "String",
+        "variableName": "iEngageSqlConnection",
+        "libraryName": "Configuration Library"
+      },
+      "BronzeLakehouseID": {
+        "type": "String",
+        "variableName": "BronzeLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "SilverLakehouseID": {
+        "type": "String",
+        "variableName": "SilverLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWareHouseID": {
+        "type": "String",
+        "variableName": "GoldWareHouseID",
+        "libraryName": "Configuration Library"
+      },
+      "WorkSpaceID": {
+        "type": "String",
+        "variableName": "WorkSpaceID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWarehouseConnectionString": {
+        "type": "String",
+        "variableName": "GoldWarehouseConnectionString",
+        "libraryName": "Configuration Library"
+      },
+      "WareHouseConnection": {
+        "type": "String",
+        "variableName": "WareHouseConnection",
+        "libraryName": "Configuration Library"
+      },
+      "LakeHouseConnection": {
+        "type": "String",
+        "variableName": "LakeHouseConnection",
+        "libraryName": "Configuration Library"
+      }
+    }
+  }
+}

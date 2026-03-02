@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "proc_cvb_dim_practice"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bc7d97ff-506b-bcc4-455f-e08b6a571e98"
+  }
+}

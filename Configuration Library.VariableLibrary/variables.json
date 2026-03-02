@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "iEngageSqlConnection",
+      "note": "Pointing to PRD",
+      "type": "String",
+      "value": "6965e38b-2db6-4be7-9b44-a3bf6042f2ec"
+    },
+    {
+      "name": "MISAzureSql",
+      "note": "10-Dec-2025 - Currently it is reading from PRD",
+      "type": "String",
+      "value": "e71d254e-02cc-4402-af5e-b589b0aed79b"
+    },
+    {
+      "name": "BronzeLakehouseID",
+      "note": "",
+      "type": "String",
+      "value": "5d4f5f18-3976-44a1-895c-10083552a811"
+    },
+    {
+      "name": "SilverLakehouseID",
+      "note": "",
+      "type": "String",
+      "value": "67d4b3b4-6603-474e-ba6e-1eacc89f3f9b"
+    },
+    {
+      "name": "GoldWareHouseID",
+      "note": "",
+      "type": "String",
+      "value": "cfbb0ad4-a216-4c9e-9a2b-9512d14640c1"
+    },
+    {
+      "name": "WorkSpaceID",
+      "note": "",
+      "type": "String",
+      "value": "453352c4-de06-4d2b-bc72-1cc77ffdb87c"
+    },
+    {
+      "name": "GoldWarehouseConnectionString",
+      "note": "",
+      "type": "String",
+      "value": "gcsspn6vuc4e7pka3d4xmpux3m-yrjdgrig3yvu3pdsdtdx77nypq.datawarehouse.fabric.microsoft.com"
+    },
+    {
+      "name": "WareHouseConnection",
+      "note": "",
+      "type": "String",
+      "value": "6aff6cd7-9fed-4af6-844f-a5fc7815541f"
+    },
+    {
+      "name": "LakeHouseConnection",
+      "note": "",
+      "type": "String",
+      "value": "990debcc-ae9e-4ec8-aedc-05d669c95a3d"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "CVB_Proc_Dim_Company",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_dim_company]"
+        },
+        "connectionSettings": {
+          "name": "c266a3cf_fe92_4a37_a069_922efd07c096",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "CVB_Proc_Dim_CostCentre",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CVB_Proc_Dim_Company",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_dim_costcentre]"
+        },
+        "connectionSettings": {
+          "name": "6f157f55_d688_48ab_af55_0e2d338ab6fd",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "CVB_Proc_Dim_Customer",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CVB_Proc_Dim_Vertical",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_dim_customer]"
+        },
+        "connectionSettings": {
+          "name": "096f1ad0_8f49_40a3_b4ee_4b8ea689bed9",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "CVB_Proc_Dim_Employee",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CVB_Proc_Dim_Practice",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_dim_employee]"
+        },
+        "connectionSettings": {
+          "name": "35230d7b_cba8_4e73_bc91_1185a86a8273",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "CVB_Proc_Dim_Practice",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CVB_Proc_Dim_CostCentre",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_dim_practice]"
+        },
+        "connectionSettings": {
+          "name": "e1b8fc68_e293_4858_8165_d3eca450502b",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "CVB_Proc_Dim_Wbs",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CVB_Proc_Dim_Customer",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_dim_wbs]"
+        },
+        "connectionSettings": {
+          "name": "8f264cf3_e1d2_4a77_a0ae_acf3960b1def",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "CVB_Proc_Dim_Vertical",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CVB_Proc_Dim_Employee",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_dim_vertical]"
+        },
+        "connectionSettings": {
+          "name": "586fa504_4348_4034_879b_3f8034c56320",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      }
+    ],
+    "libraryVariables": {
+      "iEngageSqlConnection": {
+        "type": "String",
+        "variableName": "iEngageSqlConnection",
+        "libraryName": "Configuration Library"
+      },
+      "BronzeLakehouseID": {
+        "type": "String",
+        "variableName": "BronzeLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "SilverLakehouseID": {
+        "type": "String",
+        "variableName": "SilverLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWareHouseID": {
+        "type": "String",
+        "variableName": "GoldWareHouseID",
+        "libraryName": "Configuration Library"
+      },
+      "WorkSpaceID": {
+        "type": "String",
+        "variableName": "WorkSpaceID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWarehouseConnectionString": {
+        "type": "String",
+        "variableName": "GoldWarehouseConnectionString",
+        "libraryName": "Configuration Library"
+      },
+      "WareHouseConnection": {
+        "type": "String",
+        "variableName": "WareHouseConnection",
+        "libraryName": "Configuration Library"
+      },
+      "LakeHouseConnection": {
+        "type": "String",
+        "variableName": "LakeHouseConnection",
+        "libraryName": "Configuration Library"
+      }
+    }
+  }
+}

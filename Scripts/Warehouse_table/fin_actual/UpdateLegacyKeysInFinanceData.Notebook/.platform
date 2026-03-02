@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "UpdateLegacyKeysInFinanceData"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cc1eb9ee-5da8-868c-4317-dfb4dfcffefd"
+  }
+}

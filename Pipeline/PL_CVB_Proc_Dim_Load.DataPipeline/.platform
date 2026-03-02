@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_CVB_Proc_Dim_Load"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7940695c-b20d-8b14-4430-10d98f8d2d81"
+  }
+}

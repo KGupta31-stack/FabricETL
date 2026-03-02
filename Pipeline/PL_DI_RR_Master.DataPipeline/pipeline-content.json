@@ -1,0 +1,983 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "PL_DI_RR_SQL_Bronze",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "SELECT [RequestID]\n      ,[ParentRR]\n      ,[RDGLast_RcvdDate]\n      ,[TALast_RecvdDate]\n      ,[Ageing_RDGRcvdDATE]\n      ,[Ageing_TARecvdDATE]\n      ,[RequiredBY_DATE]\n      ,[Ageing_Range]\n      ,[RR_Status]\n      ,[Requested_RoleBand]\n      ,[Designation]\n      ,[OpenPosition]\n      ,[WIP]\n      ,[Offered]\n      ,[PendingOffer]\n      ,[ResourceFinalized]\n      ,[SkillCategory]\n      ,[EmployeePracticeCode]\n      ,[EmployeePractice]\n      ,[EmpGrpPrac]\n      ,[TechnologyGroup]\n      ,[PrimarySkills]\n      ,[SecondarySkills]\n      ,[IBU]\n      ,[SubIBU]\n      ,[BU]\n      ,[Offshore_Onsite]\n      ,[CustomerCode]\n      ,[CustomerName]\n      ,[Project_Code]\n      ,[ProjectDescription]\n      ,[OpportunityID]\n      ,[OpportunityStage]\n      ,[Position]\n      ,[Replacement_Name]\n      ,[Replacement_EmpCode]\n      ,[ProjectType]\n      ,[Bill_StartDate]\n      ,[Bill_Rate]\n      ,[Currency]\n      ,[CreatedOn]\n      ,[CreatedBy_EmpCode]\n      ,[CreatedBy_EmpName]\n      ,[RDGFirstReceivedDate]\n      ,[ProjectPracticeCode]\n      ,[ProjectPractice]\n      ,[ProjectGroupPractice]\n      ,[Sourcer]\n      ,[AllocationEndDate]\n      ,[PADesc]\n      ,[PSADesc]\n      ,[PositionType]\n      ,[SubStatus]\n      ,[PlannedFullFillmentDate]\n      ,[TAManager]\n      ,[Drop_Closed_Date]\n      ,[DropReason]\n      ,[CompanyType]\n      ,[CustomerGroup]\n      ,[CC_Code]\n  FROM [recruitment].[dbo].[vw_res_RRStatus]  where cast ([CreatedOn] as date ) >= '01-oct-2024'\n  ",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "SqlServerTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "res_RRSTatus",
+                "database": "recruitment"
+              },
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.iEngageSqlConnection"
+              }
+            }
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "storeSettings": {
+              "type": "AzureBlobStorageWriteSettings"
+            },
+            "formatSettings": {
+              "type": "DelimitedTextWriteSettings",
+              "fileExtension": ".txt"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "18c5cc44_d129_4ed1_9446_504f78dd4bf4",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID",
+                    "artifactId": "@pipeline().libraryVariables.BronzeLakehouseID",
+                    "rootFolder": "Files"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.LakeHouseConnection"
+                  }
+                }
+              },
+              "type": "DelimitedText",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "fileName": {
+                    "value": "@{concat('rr_di_data_',formatDateTime(utcNow(), 'yyyy-MM-dd'))}.csv",
+                    "type": "Expression"
+                  },
+                  "folderPath": "RR"
+                },
+                "columnDelimiter": {
+                  "value": ",|",
+                  "type": "Expression"
+                },
+                "escapeChar": "\\",
+                "firstRowAsHeader": true,
+                "quoteChar": "\""
+              },
+              "schema": []
+            }
+          },
+          "enableStaging": false,
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "PL_DI_RR_Proc_Dim",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "PL_DI_RR_Bronze_Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_dim_rr]"
+        },
+        "connectionSettings": {
+          "name": "0a853bde_960f_44a4_9492_048257decd2b",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      },
+      {
+        "name": "PL_DI_RR_Bronze_Silver",
+        "type": "Copy",
+        "dependsOn": [
+          {
+            "activity": "PL_DI_RR_SQL_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "storeSettings": {
+              "type": "AzureBlobStorageReadSettings",
+              "recursive": true,
+              "enablePartitionDiscovery": false
+            },
+            "formatSettings": {
+              "type": "DelimitedTextReadSettings"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "0853ab2a_9d5a_464c_98cb_f28e2d426e34",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID",
+                    "artifactId": "@pipeline().libraryVariables.BronzeLakehouseID",
+                    "rootFolder": "Files"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.LakeHouseConnection"
+                  }
+                }
+              },
+              "type": "DelimitedText",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "fileName": {
+                    "value": "@{concat('rr_di_data_',formatDateTime(utcNow(), 'yyyy-MM-dd'))}.csv",
+                    "type": "Expression"
+                  },
+                  "folderPath": "RR"
+                },
+                "columnDelimiter": {
+                  "value": ",|",
+                  "type": "Expression"
+                },
+                "escapeChar": "\\",
+                "firstRowAsHeader": true,
+                "quoteChar": "\""
+              },
+              "schema": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "OverwriteSchema",
+            "partitionOption": "None",
+            "applyVOrder": true,
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "6e62cfca_e509_493f_9498_4a1e816fd290",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID",
+                    "artifactId": "@pipeline().libraryVariables.SilverLakehouseID",
+                    "rootFolder": "Tables"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.LakeHouseConnection"
+                  }
+                }
+              },
+              "type": "LakehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "t_stg_RR"
+              }
+            }
+          },
+          "enableStaging": false,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "RequestID",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "requestid",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "ParentRR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "parentrr",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "RequiredBY_DATE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "requiredby_date",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "RDGLast_RcvdDate",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "rdglast_rcvddate",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Ageing_RDGRcvdDATE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "ageing_rdgrcvddate",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TALast_RecvdDate",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "talast_recvddate",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Ageing_TARecvdDATE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "ageing_tarecvddate",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Ageing_Range",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "ageing_range",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "RR_Status",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "rr_status",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Requested_RoleBand",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "requested_roleband",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "OpenPosition",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "openposition",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "WIP",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "wip",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "Offered",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "offered",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "PendingOffer",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "pendingoffer",
+                  "physicalType": "integer"
+                }
+              },
+              {
+                "source": {
+                  "name": "SkillCategory",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "skillcategory",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PrimarySkills",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "primaryskills",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "SubIBU",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "vdu",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "IBU",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "vbu",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BU",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "bu",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Offshore_Onsite",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "offshore_onsite",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CustomerGroup",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "customergroup",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CustomerCode",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "customercode",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CustomerName",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "customername",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Project_Code",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "project_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ProjectDescription",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "projectdescription",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "OpportunityStage",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "opportunitystage",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Position",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "position",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Replacement_Name",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "replacement_name",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Replacement_EmpCode",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "replacement_empcode",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ProjectType",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "projecttype",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Bill_StartDate",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "bill_startdate",
+                  "physicalType": "date"
+                }
+              },
+              {
+                "source": {
+                  "name": "Bill_Rate",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "bill_rate",
+                  "physicalType": "decimal",
+                  "scale": 0,
+                  "precision": 18
+                }
+              },
+              {
+                "source": {
+                  "name": "Currency",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "currency",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CreatedOn",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "createdon",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CreatedBy_EmpCode",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "createdby_empcode",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CreatedBy_EmpName",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "createdby_empname",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "RDGFirstReceivedDate",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "rmg_firstreceivedate",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ProjectPractice",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "practicedescription",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ProjectGroupPractice",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "projectgrouppractice",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Sourcer",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "sourcer",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "AllocationEndDate",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "allocationenddate",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PlannedFullFillmentDate",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "plannedfullfillmentdate",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PADesc",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "padesc",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PSADesc",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "psadesc",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "SubStatus",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "substatus",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EmployeePractice",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "employeepractice",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "SecondarySkills",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "secondaryskills",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Designation",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "designation",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TechnologyGroup",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "technologygroup",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EmpGrpPrac",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "empgrpprac",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PositionType",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "position_type",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TAManager",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "tamanager",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "Drop_Closed_Date",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "drop_closed_date",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "DropReason",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "dropreason",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CompanyType",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "companytype",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CC_Code",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "cc_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EmployeePracticeCode",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "employee_practice_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ProjectPracticeCode",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "project_practice_code",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "OpportunityID",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "opportunityid",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ResourceFinalized",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "resourcefinalized",
+                  "physicalType": "integer"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "PL_DI_RR_Proc_Fact",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "PL_DI_RR_Proc_Dim",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_fact_rr]"
+        },
+        "connectionSettings": {
+          "name": "7474caf7_18df_4f77_a6c9_a8446a1dd8b2",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.WareHouseConnection"
+            }
+          }
+        }
+      }
+    ],
+    "libraryVariables": {
+      "iEngageSqlConnection": {
+        "type": "String",
+        "variableName": "iEngageSqlConnection",
+        "libraryName": "Configuration Library"
+      },
+      "BronzeLakehouseID": {
+        "type": "String",
+        "variableName": "BronzeLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "SilverLakehouseID": {
+        "type": "String",
+        "variableName": "SilverLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWareHouseID": {
+        "type": "String",
+        "variableName": "GoldWareHouseID",
+        "libraryName": "Configuration Library"
+      },
+      "WorkSpaceID": {
+        "type": "String",
+        "variableName": "WorkSpaceID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWarehouseConnectionString": {
+        "type": "String",
+        "variableName": "GoldWarehouseConnectionString",
+        "libraryName": "Configuration Library"
+      },
+      "WareHouseConnection": {
+        "type": "String",
+        "variableName": "WareHouseConnection",
+        "libraryName": "Configuration Library"
+      },
+      "LakeHouseConnection": {
+        "type": "String",
+        "variableName": "LakeHouseConnection",
+        "libraryName": "Configuration Library"
+      }
+    }
+  }
+}

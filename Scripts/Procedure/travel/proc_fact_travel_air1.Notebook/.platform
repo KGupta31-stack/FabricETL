@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "proc_fact_travel_air1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9458832a-526e-a955-4f74-a52ba8179517"
+  }
+}

@@ -1,0 +1,3343 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "select * from [ntlniitess].[dbo].[VW_ZCP_COST_VS_BILL] where TIME >=(select case \nwhen month(getdate()) in (3,6,9,12) then concat(rtrim(ltrim(cast((year(getDate())) as char))),right('00' + convert(varchar(2),month(getDate())-2),2)) \nwhen month(getdate()) in (2,5,8,11) then concat(rtrim(ltrim(cast((year(getDate())) as char))),right('00' + convert(varchar(2),month(getDate())-1),2)) \nwhen month(getdate()) in (4,7,10) then concat(rtrim(ltrim(cast((year(getDate())) as char))),right('00' + convert(varchar(2),month(getDate())-3),2))\nwhen month(getdate()) in (1) then concat(rtrim(ltrim(cast((year(getDate())-1) as char))),'10') end as time);",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "database": "ntlniitess"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "@pipeline().libraryVariables.iEngageSQLConnection"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "formatSettings": {
+              "type": "DelimitedTextWriteSettings",
+              "fileExtension": ".txt"
+            },
+            "storeSettings": {
+              "type": "AzureBlobStorageWriteSettings"
+            },
+            "datasetSettings": {
+              "type": "DelimitedText",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "folderPath": "CVB",
+                  "fileName": {
+                    "value": "@{concat('cvb_',formatDateTime(utcNow(), 'yyyy-MM-dd'))}.csv",
+                    "type": "Expression"
+                  }
+                },
+                "columnDelimiter": ",|",
+                "quoteChar": "\"",
+                "escapeChar": "\\",
+                "firstRowAsHeader": true
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "716ba652_c706_46fe_bd00_7c2d5d224807",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "@pipeline().libraryVariables.BronzeLakehouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID",
+                    "rootFolder": "Files"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "MANDT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "3"
+                },
+                "sink": {
+                  "name": "MANDT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "TIME",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "6"
+                },
+                "sink": {
+                  "name": "TIME",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERNR",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "PERNR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "WBS_C",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "24"
+                },
+                "sink": {
+                  "name": "WBS_C",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "SRNO",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "SRNO",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BUKRS",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "4"
+                },
+                "sink": {
+                  "name": "BUKRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERCENTAGE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "PERCENTAGE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "WAERS",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "WAERS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CALC_CTOC",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "CALC_CTOC",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "ZPROJTYPE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "4"
+                },
+                "sink": {
+                  "name": "ZPROJTYPE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "ZPRPS_PROJTYPE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "4"
+                },
+                "sink": {
+                  "name": "ZPRPS_PROJTYPE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "REM",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "75"
+                },
+                "sink": {
+                  "name": "REM",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "REM2",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "75"
+                },
+                "sink": {
+                  "name": "REM2",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILL_NOT_FOUND",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "BILL_NOT_FOUND",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CTOC_CURR_UBILLAMT",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "CTOC_CURR_UBILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "UGM_PERCENT",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "UGM_PERCENT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "LVL",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "4"
+                },
+                "sink": {
+                  "name": "LVL",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "NAME",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "NAME",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "WBS_NM",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "40"
+                },
+                "sink": {
+                  "name": "WBS_NM",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "KUNNR",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "KUNNR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CUST_NAME",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "35"
+                },
+                "sink": {
+                  "name": "CUST_NAME",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BPC_PRACTICE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "6"
+                },
+                "sink": {
+                  "name": "BPC_PRACTICE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BRSCH",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "4"
+                },
+                "sink": {
+                  "name": "BRSCH",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BRTXT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "BRTXT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PRCTR",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "PRCTR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "COSTGRP",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "40"
+                },
+                "sink": {
+                  "name": "COSTGRP",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "COSTGRP_DESC",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "90"
+                },
+                "sink": {
+                  "name": "COSTGRP_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "AEDTM",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "AEDTM",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "UNAME",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "12"
+                },
+                "sink": {
+                  "name": "UNAME",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "LEAV_DYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "LEAV_DYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "LEAV_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "LEAV_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "LEAV_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "LEAV_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_DAYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_OVRTM_DAYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_OVRTM_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_OVRTM_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_OVRTM_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_TOT_DAYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_TOT_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_TOT_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_TOT_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_TOT_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_TOT_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "WORKDAYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 8
+                },
+                "sink": {
+                  "name": "WORKDAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FTE_DYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "FTE_DYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FTE_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "FTE_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "AVAIL_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "AVAIL_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "AVAIL_DYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "AVAIL_DYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "AVAIL_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "AVAIL_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "DIS",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "2"
+                },
+                "sink": {
+                  "name": "DIS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERSG",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "PERSG",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "NTL_EXP",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 3,
+                  "precision": 8
+                },
+                "sink": {
+                  "name": "NTL_EXP",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PREV_EXP",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 3,
+                  "precision": 8
+                },
+                "sink": {
+                  "name": "PREV_EXP",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "TOT_EXP",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 3,
+                  "precision": 8
+                },
+                "sink": {
+                  "name": "TOT_EXP",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "DOJ",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "DOJ",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "OLD_PERSNO",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "OLD_PERSNO",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PTEXT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "20"
+                },
+                "sink": {
+                  "name": "PTEXT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PSTRT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "PSTRT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PENDE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "PENDE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "STAFFING_FR",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "STAFFING_FR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "STAFFING_TO",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "STAFFING_TO",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILL_RATE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 3,
+                  "precision": 15
+                },
+                "sink": {
+                  "name": "BILL_RATE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILL_CURR",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "BILL_CURR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "LVDATE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "LVDATE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "VERT_BU",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "40"
+                },
+                "sink": {
+                  "name": "VERT_BU",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "VERT_DU",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "40"
+                },
+                "sink": {
+                  "name": "VERT_DU",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "SUPV_CD",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "SUPV_CD",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "SUPV_NM",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "40"
+                },
+                "sink": {
+                  "name": "SUPV_NM",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CUSTOMER_GRP",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "60"
+                },
+                "sink": {
+                  "name": "CUSTOMER_GRP",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CUSTOMER_GRP_FND",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "CUSTOMER_GRP_FND",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "RATEPERHOUR",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 3,
+                  "precision": 15
+                },
+                "sink": {
+                  "name": "RATEPERHOUR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PROV_BILL_STAT_DES",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "50"
+                },
+                "sink": {
+                  "name": "PROV_BILL_STAT_DES",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PROV_BILL_MTHYR",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "PROV_BILL_MTHYR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLING_STAT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "2"
+                },
+                "sink": {
+                  "name": "BILLING_STAT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "UNBILLED_REM",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "100"
+                },
+                "sink": {
+                  "name": "UNBILLED_REM",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "GROUP_PRACTICE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "GROUP_PRACTICE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "GROUP_PR_DESC",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "30"
+                },
+                "sink": {
+                  "name": "GROUP_PR_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLADVNUM1",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "15"
+                },
+                "sink": {
+                  "name": "BILLADVNUM1",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLADVNUM2",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "15"
+                },
+                "sink": {
+                  "name": "BILLADVNUM2",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLADVNUM3",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "15"
+                },
+                "sink": {
+                  "name": "BILLADVNUM3",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_PRACTICE",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "EMP_PRACTICE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_PRCT_DESC",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "30"
+                },
+                "sink": {
+                  "name": "EMP_PRCT_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_GRP_PRCT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "EMP_GRP_PRCT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_GRP_PR_DESC",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "30"
+                },
+                "sink": {
+                  "name": "EMP_GRP_PR_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "REM3",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "75"
+                },
+                "sink": {
+                  "name": "REM3",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_DAYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_OVRTM_DAYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_OVRTM_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_OVRTM_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_OVRTM_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_TOT_DAYS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_TOT_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_TOT_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_TOT_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_TOT_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_TOT_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CTOC_CURR_BILLAMT",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "CTOC_CURR_BILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "GM_PERCENT",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "GM_PERCENT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "NONENGGEFFORTFTM",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "NONENGGEFFORTFTM",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "ASSUMED_BILLED",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "ASSUMED_BILLED",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "WORKAHEADEFFORTFTM",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "WORKAHEADEFFORTFTM",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CONTRACTUAL_SHADOW",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "CONTRACTUAL_SHADOW",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FWS_WORKDYS",
+                  "type": "Byte",
+                  "physicalType": "tinyint"
+                },
+                "sink": {
+                  "name": "FWS_WORKDYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FMTH_WORKDYS",
+                  "type": "Byte",
+                  "physicalType": "tinyint"
+                },
+                "sink": {
+                  "name": "FMTH_WORKDYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FUSED_WORKDYS",
+                  "type": "Byte",
+                  "physicalType": "tinyint"
+                },
+                "sink": {
+                  "name": "FUSED_WORKDYS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BPC_PRAC_DESC",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "30"
+                },
+                "sink": {
+                  "name": "BPC_PRAC_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERSK",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "2"
+                },
+                "sink": {
+                  "name": "PERSK",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "TRCAT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "17"
+                },
+                "sink": {
+                  "name": "TRCAT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BASE_PERNR",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "BASE_PERNR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "HRS_DYS_CNV_FCTR",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 3,
+                  "precision": 5
+                },
+                "sink": {
+                  "name": "HRS_DYS_CNV_FCTR",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "ON_OFF",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "10"
+                },
+                "sink": {
+                  "name": "ON_OFF",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BUTXT",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "25"
+                },
+                "sink": {
+                  "name": "BUTXT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "LAND1",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "3"
+                },
+                "sink": {
+                  "name": "LAND1",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CALC_CTOC",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "U_CALC_CTOC",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CTOC_CURR_BILLAMT",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "U_CTOC_CURR_BILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CTOC_CURR_UBILLAMT",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "U_CTOC_CURR_UBILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "DOJ_OLD",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "8"
+                },
+                "sink": {
+                  "name": "DOJ_OLD",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "UDESC1",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "UDESC1",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FXFLG1",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "FXFLG1",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "UDESC2",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "UDESC2",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FXFLG2",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "FXFLG2",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "UDESC3",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "5"
+                },
+                "sink": {
+                  "name": "UDESC3",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FXFLG3",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "FXFLG3",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_OVRTM_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_BILD_OVRTM_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_OVRTM_HRS",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "MTH_UBILD_OVRTM_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "TOT_B_U_FTE",
+                  "type": "Decimal",
+                  "physicalType": "decimal",
+                  "scale": 5,
+                  "precision": 20
+                },
+                "sink": {
+                  "name": "TOT_B_U_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "FORCEDBLD",
+                  "type": "String",
+                  "physicalType": "nvarchar",
+                  "length": "1"
+                },
+                "sink": {
+                  "name": "FORCEDBLD",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "CTOC_CURR_U_B_AMT",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "CTOC_CURR_U_B_AMT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CTOCCUR_U_B_AMT",
+                  "type": "Int32",
+                  "physicalType": "int"
+                },
+                "sink": {
+                  "name": "U_CTOCCUR_U_B_AMT",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "EmpHorizontal",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "60"
+                },
+                "sink": {
+                  "name": "EmpHorizontal",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              },
+              {
+                "source": {
+                  "name": "BPC_PRACTICECODE",
+                  "type": "String",
+                  "physicalType": "varchar",
+                  "length": "4"
+                },
+                "sink": {
+                  "name": "BPC_PRACTICECODE",
+                  "type": "String",
+                  "physicalType": "String"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PL_CVB_SQL_Bronze",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "formatSettings": {
+              "type": "DelimitedTextReadSettings"
+            },
+            "storeSettings": {
+              "type": "AzureBlobStorageReadSettings",
+              "recursive": true,
+              "enablePartitionDiscovery": false
+            },
+            "datasetSettings": {
+              "type": "DelimitedText",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "folderPath": "CVB",
+                  "fileName": {
+                    "value": "cvb_2026-01-14.csv",
+                    "type": "Expression"
+                  }
+                },
+                "columnDelimiter": {
+                  "value": ",|",
+                  "type": "Expression"
+                },
+                "quoteChar": "\"",
+                "escapeChar": "\\",
+                "firstRowAsHeader": true
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "b7d223bd_4f3b_42e5_bce0_9cc50d6e2a8c",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "@pipeline().libraryVariables.BronzeLakehouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID",
+                    "rootFolder": "Files"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "OverwriteSchema",
+            "applyVOrder": true,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "t_stg_cvb"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "87f83b44_f92e_4950_965d_d45bcb4e5575",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "@pipeline().libraryVariables.SilverLakehouseID",
+                    "workspaceId": "@pipeline().libraryVariables.WorkSpaceID",
+                    "rootFolder": "Tables"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "MANDT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MANDT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TIME",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "TIME",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERNR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PERNR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "WBS_C",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "WBS_C",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "SRNO",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "SRNO",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BUKRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BUKRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERCENTAGE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PERCENTAGE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "WAERS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "WAERS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CALC_CTOC",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CALC_CTOC",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ZPROJTYPE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "ZPROJTYPE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ZPRPS_PROJTYPE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "ZPRPS_PROJTYPE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "REM",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "REM",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "REM2",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "REM2",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILL_NOT_FOUND",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BILL_NOT_FOUND",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CTOC_CURR_UBILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CTOC_CURR_UBILLAMT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UGM_PERCENT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "UGM_PERCENT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LVL",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "LVL",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "NAME",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "NAME",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "WBS_NM",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "WBS_NM",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "KUNNR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "KUNNR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CUST_NAME",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CUST_NAME",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BPC_PRACTICE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BPC_PRACTICE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BRSCH",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BRSCH",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BRTXT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BRTXT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PRCTR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PRCTR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "COSTGRP",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "COSTGRP",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "COSTGRP_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "COSTGRP_DESC",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "AEDTM",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "AEDTM",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UNAME",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "UNAME",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LEAV_DYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "LEAV_DYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LEAV_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "LEAV_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LEAV_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "LEAV_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_DAYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_OVRTM_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_OVRTM_DAYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_OVRTM_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_OVRTM_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_TOT_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_TOT_DAYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_TOT_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_TOT_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_TOT_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_TOT_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "WORKDAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "WORKDAYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FTE_DYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FTE_DYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FTE_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FTE_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "AVAIL_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "AVAIL_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "AVAIL_DYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "AVAIL_DYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "AVAIL_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "AVAIL_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "DIS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "DIS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERSG",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PERSG",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "NTL_EXP",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "NTL_EXP",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PREV_EXP",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PREV_EXP",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TOT_EXP",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "TOT_EXP",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "DOJ",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "DOJ",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "OLD_PERSNO",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "OLD_PERSNO",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PTEXT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PTEXT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PSTRT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PSTRT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PENDE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PENDE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "STAFFING_FR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "STAFFING_FR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "STAFFING_TO",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "STAFFING_TO",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILL_RATE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BILL_RATE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILL_CURR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BILL_CURR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LVDATE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "LVDATE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "VERT_BU",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "VERT_BU",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "VERT_DU",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "VERT_DU",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "SUPV_CD",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "SUPV_CD",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "SUPV_NM",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "SUPV_NM",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CUSTOMER_GRP",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CUSTOMER_GRP",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CUSTOMER_GRP_FND",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CUSTOMER_GRP_FND",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "RATEPERHOUR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "RATEPERHOUR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PROV_BILL_STAT_DES",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PROV_BILL_STAT_DES",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PROV_BILL_MTHYR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PROV_BILL_MTHYR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLING_STAT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BILLING_STAT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UNBILLED_REM",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "UNBILLED_REM",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "GROUP_PRACTICE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "GROUP_PRACTICE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "GROUP_PR_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "GROUP_PR_DESC",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLADVNUM1",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BILLADVNUM1",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLADVNUM2",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BILLADVNUM2",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BILLADVNUM3",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BILLADVNUM3",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_PRACTICE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "EMP_PRACTICE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_PRCT_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "EMP_PRCT_DESC",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_GRP_PRCT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "EMP_GRP_PRCT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EMP_GRP_PR_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "EMP_GRP_PR_DESC",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "REM3",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "REM3",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_DAYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_OVRTM_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_OVRTM_DAYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_OVRTM_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_OVRTM_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_TOT_DAYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_TOT_DAYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_TOT_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_TOT_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_TOT_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_TOT_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CTOC_CURR_BILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CTOC_CURR_BILLAMT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "GM_PERCENT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "GM_PERCENT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "NONENGGEFFORTFTM",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "NONENGGEFFORTFTM",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ASSUMED_BILLED",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "ASSUMED_BILLED",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "WORKAHEADEFFORTFTM",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "WORKAHEADEFFORTFTM",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CONTRACTUAL_SHADOW",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CONTRACTUAL_SHADOW",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FWS_WORKDYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FWS_WORKDYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FMTH_WORKDYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FMTH_WORKDYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FUSED_WORKDYS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FUSED_WORKDYS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BPC_PRAC_DESC",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BPC_PRAC_DESC",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "PERSK",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "PERSK",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TRCAT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "TRCAT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BASE_PERNR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BASE_PERNR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "HRS_DYS_CNV_FCTR",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "HRS_DYS_CNV_FCTR",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "ON_OFF",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "ON_OFF",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BUTXT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BUTXT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "LAND1",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "LAND1",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CALC_CTOC",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "U_CALC_CTOC",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CTOC_CURR_BILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "U_CTOC_CURR_BILLAMT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CTOC_CURR_UBILLAMT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "U_CTOC_CURR_UBILLAMT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "DOJ_OLD",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "DOJ_OLD",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UDESC1",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "UDESC1",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FXFLG1",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FXFLG1",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UDESC2",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "UDESC2",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FXFLG2",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FXFLG2",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "UDESC3",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "UDESC3",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FXFLG3",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FXFLG3",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_BILD_OVRTM_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_BILD_OVRTM_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "MTH_UBILD_OVRTM_HRS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "MTH_UBILD_OVRTM_HRS",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "TOT_B_U_FTE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "TOT_B_U_FTE",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "FORCEDBLD",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "FORCEDBLD",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "CTOC_CURR_U_B_AMT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "CTOC_CURR_U_B_AMT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "U_CTOCCUR_U_B_AMT",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "U_CTOCCUR_U_B_AMT",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "EmpHorizontal",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "EmpHorizontal",
+                  "physicalType": "string"
+                }
+              },
+              {
+                "source": {
+                  "name": "BPC_PRACTICECODE",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "BPC_PRACTICECODE",
+                  "physicalType": "string"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false,
+          "enableSkipIncompatibleRow": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PL_CVB_Bronze _Silver",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "PL_CVB_SQL_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "7940695c-b20d-8b14-4430-10d98f8d2d81",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "PL_CVB_Proc_Dim",
+        "dependsOn": [
+          {
+            "activity": "PL_CVB_Proc_Dim_Ref_Period",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "4413c846-898b-b6b1-4baf-012a6f040316",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "PL_CVB_Proc_Fact_Billing",
+        "dependsOn": [
+          {
+            "activity": "PL_CVB_Proc_Dim",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[proc_cvb_ref_period]"
+        },
+        "linkedService": {
+          "name": "7992a0e5_f055_4d06_9b28_d55834a3d5b0",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "@pipeline().libraryVariables.GoldWareHouseID",
+              "endpoint": "@pipeline().libraryVariables.GoldWarehouseConnectionString",
+              "workspaceId": "@pipeline().libraryVariables.WorkSpaceID"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PL_CVB_Proc_Dim_Ref_Period",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "PL_CVB_Bronze _Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "libraryVariables": {
+      "iEngageSQLConnection": {
+        "type": "String",
+        "variableName": "iEngageSqlConnection",
+        "libraryName": "Configuration Library"
+      },
+      "BronzeLakehouseID": {
+        "type": "String",
+        "variableName": "BronzeLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "SilverLakehouseID": {
+        "type": "String",
+        "variableName": "SilverLakehouseID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWareHouseID": {
+        "type": "String",
+        "variableName": "GoldWareHouseID",
+        "libraryName": "Configuration Library"
+      },
+      "WorkSpaceID": {
+        "type": "String",
+        "variableName": "WorkSpaceID",
+        "libraryName": "Configuration Library"
+      },
+      "GoldWarehouseConnectionString": {
+        "type": "String",
+        "variableName": "GoldWarehouseConnectionString",
+        "libraryName": "Configuration Library"
+      }
+    }
+  }
+}
